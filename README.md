@@ -200,3 +200,12 @@ To show that you left out some code, use a line with only `⋯`. The line gets t
 - Options that are `false` no longer add a data attribute.
 - A line that has code before a `⋯` is no longer folded.
 - The minimum version of Node.js is now 20.
+
+## Releasing
+
+Run `npm version <patch|minor|major>`, then `git push --follow-tags`. CI
+publishes tags that start with `v` to npm.
+
+npm trusts the `ci.yml` workflow in `imhoffd/rehype-shiki` to publish the
+package, so there is no token to manage. This is set under Trusted Publisher in
+the package's settings on npm.
