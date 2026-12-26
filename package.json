@@ -23,15 +23,17 @@
     "access": "public"
   },
   "scripts": {
-    "lint": "npm run eslint && npm run prettier -- --check",
-    "fmt": "npm run eslint -- --fix && npm run prettier -- --write",
+    "lint": "pnpm run eslint && pnpm run prettier --check",
+    "fmt": "pnpm run eslint --fix && pnpm run prettier --write",
     "prettier": "prettier \"src/**/*.ts\"",
     "eslint": "eslint src",
     "build": "tsc -p tsconfig.build.json",
-    "watch": "npm run build -- --watch",
-    "prepare": "npm run build",
+    "watch": "pnpm run build --watch",
+    "prepare": "pnpm run build",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=20"
   },
