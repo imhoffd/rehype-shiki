@@ -10,6 +10,9 @@ Supports diffs, line numbers, and more.
 npm i shiki @imhoff/rehype-shiki
 ```
 
+This package requires Shiki 4. To upgrade from version 3, see
+[Upgrading from Version 3](#upgrading-from-version-3).
+
 ## Use
 
 This package is a [`rehype`](https://github.com/rehypejs/rehype) plugin.
@@ -21,13 +24,16 @@ To highlight code blocks in html, specify the code block language via
 import withShiki from '@imhoff/rehype-shiki'
 import fromHtml from 'rehype-parse'
 import toHtml from 'rehype-stringify'
-import * as shiki from 'shiki'
+import { createHighlighter } from 'shiki'
 import { unified } from 'unified'
 
 const doc = '<pre><code data-language="js">const hello = "World";</code></pre>'
 
 async function createProcessor() {
-  const highlighter = await shiki.getHighlighter({ theme: 'css-variables' })
+  const highlighter = await createHighlighter({
+    langs: ['js'],
+    themes: ['github-dark'],
+  })
 
   const processor = unified()
     .use(fromHtml)
@@ -38,8 +44,8 @@ async function createProcessor() {
 }
 
 createProcessor()
-  .then(processor => processor.process(doc))
-  .then(vfile => {
+  .then((processor) => processor.process(doc))
+  .then((vfile) => {
     console.log(String(vfile))
   })
 ```
@@ -54,13 +60,16 @@ import withShiki from '@imhoff/rehype-shiki'
 import toHtml from 'rehype-stringify'
 import fromMarkdown from 'remark-parse'
 import toHast from 'remark-rehype'
-import * as shiki from 'shiki'
+import { createHighlighter } from 'shiki'
 import { unified } from 'unified'
 
 const doc = "```js\nconst hello = 'World';\n```\n"
 
 async function createProcessor() {
-  const highlighter = await shiki.getHighlighter({ theme: 'css-variables' })
+  const highlighter = await createHighlighter({
+    langs: ['js'],
+    themes: ['github-dark'],
+  })
 
   const processor = unified()
     .use(fromMarkdown)
@@ -72,15 +81,31 @@ async function createProcessor() {
 }
 
 createProcessor()
-  .then(processor => processor.process(doc))
-  .then(vfile => {
+  .then((processor) => processor.process(doc))
+  .then((vfile) => {
     console.log(String(vfile))
   })
 ````
 
+### Languages and Themes
+
+Load the languages and theme when you create the highlighter. The build fails if
+a code block uses a language that isn't loaded.
+
+The plugin uses the first theme of the highlighter. To use another one, set the
+`theme` option to its name:
+
+```js
+unified().use(withShiki, { highlighter, theme: 'github-light' })
+```
+
+To set the colors with CSS variables, use Shiki's
+[CSS variables theme](https://shiki.style/guide/theme-colors#css-variables-theme).
+
 ### Diffs
 
-Append `-diff` to the language and then prepend `+`, `-`, or a space to each line.
+Append `-diff` to the language and then prepend `+`, `-`, or a space to each
+line.
 
 ````markdown
 ```js-diff
@@ -103,7 +128,7 @@ numbers by using `lineNumbersOffset`:
 
 ````markdown
 ```js { lineNumbers: true, lineNumbersOffset: 3 }
-// this will begin at line 4
+// this will begin at line 3
 
 // create a variable
 const hello = 'World'
@@ -112,10 +137,9 @@ const hello = 'World'
 
 ### Content Hashes
 
-Use this feature to throw an error during build when the content of a code
-block changes. This can be useful as a reminder to developers to update
-references (line or column numbers, variable names, etc) when changing a code
-block.
+Use this feature to throw an error during build when the content of a code block
+changes. This can be useful as a reminder to developers to update references
+(line or column numbers, variable names, etc) when changing a code block.
 
 As an example, lets say we start with the following markdown:
 
@@ -149,3 +173,30 @@ Set the `goodbye` variable.
 const goodbye = 'World'
 ```
 ````
+
+### Other Options
+
+- `file`: the name of the file, as `data-file`.
+- `contentBefore` and `contentAfter`: whether the file has more content before
+  or after the code, as `data-content-before` and `data-content-after`.
+
+The build fails if the options are not a JSON5 object, or if an option is
+unknown or has the wrong type.
+
+### Folded Lines
+
+To show that you left out some code, use a line with only `⋯`. The line gets the
+`folded` class.
+
+## Upgrading from Version 3
+
+- Upgrade to Shiki 4, and create the highlighter with `createHighlighter`. You
+  now need to list its languages and themes.
+- If you use the CSS variables theme, create it with `createCssVariablesTheme`
+  and rename `--shiki-color-text` to `--shiki-foreground` and
+  `--shiki-color-background` to `--shiki-background`.
+- Unknown options, options with the wrong type, and unknown languages now fail
+  the build.
+- Options that are `false` no longer add a data attribute.
+- A line that has code before a `⋯` is no longer folded.
+- The minimum version of Node.js is now 20.
