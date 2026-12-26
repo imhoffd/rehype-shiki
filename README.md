@@ -201,6 +201,16 @@ To show that you left out some code, use a line with only `⋯`. The line gets t
 - A line that has code before a `⋯` is no longer folded.
 - The minimum version of Node.js is now 20.
 
+## Development
+
+```sh
+pnpm install
+pnpm test
+pnpm lint
+pnpm typecheck
+pnpm build
+```
+
 ## Releasing
 
 Run `npm version <patch|minor|major>`, then `git push --follow-tags`. CI
