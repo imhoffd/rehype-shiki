@@ -9,15 +9,19 @@ import highlight from './highlight.js'
 export type { Meta } from './parseMeta.js'
 
 export interface Options {
-  /** A Shiki highlighter with the languages and theme to use. */
+  /**
+  A Shiki highlighter with the languages and theme to use.
+  */
   highlighter: HighlighterCore
-  /** The name of a loaded theme. Defaults to the first one. */
+  /**
+  The name of a loaded theme. Defaults to the first one.
+  */
   theme?: string
 }
 
 /**
- * A rehype plugin that highlights code blocks with Shiki.
- */
+A rehype plugin that highlights code blocks with Shiki.
+*/
 export default function rehypeShiki({
   highlighter,
   theme = highlighter.getLoadedThemes()[0],

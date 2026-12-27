@@ -4,8 +4,8 @@ const LANGUAGE_CLASS_PREFIX = 'language-'
 const DIFF_SUFFIX = '-diff'
 
 /**
- * Get the language from `data-language` or the class of a code element.
- */
+Get the language from `data-language` or the class of a code element.
+*/
 const getLanguage = ({ properties }: Element): string | undefined => {
   const { className, dataLanguage } = properties
 

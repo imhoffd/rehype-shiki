@@ -10,8 +10,8 @@ import parseMeta from './parseMeta.js'
 const FOLDED_LINE = /^(\s*)⋯$/
 
 /**
- * Split the diff symbol from the start of each line.
- */
+Split the diff symbol from the start of each line.
+*/
 const parseDiff = (
   lines: string[],
 ): { lines: string[]; symbols: string[] } => ({
@@ -31,16 +31,20 @@ const parseDiff = (
 
 interface LineNumbers {
   numbers: (string | undefined)[]
-  /** Aligns the numbers to the right. */
+  /**
+  Aligns the numbers to the right.
+  */
   paddings: string[]
-  /** Aligns single characters outside of the lines to the right. */
+  /**
+  Aligns single characters outside of the lines to the right.
+  */
   blockPadding: string
 }
 
 /**
- * Number the lines, except for added ones, so that the numbers match the file
- * before the change.
- */
+Number the lines, except for added ones, so that the numbers match the file
+before the change.
+*/
 const numberLines = (
   lines: string[],
   symbols: string[] | undefined,
@@ -82,7 +86,9 @@ const checkLanguage = (highlighter: HighlighterCore, lang: string): void => {
   }
 }
 
-/** remark-rehype sets `meta` to the text after the language of a code fence. */
+/**
+remark-rehype sets `meta` to the text after the language of a code fence.
+*/
 const getMetaString = ({ data }: Element): string | undefined =>
   data && 'meta' in data && typeof data.meta === 'string'
     ? data.meta
@@ -99,8 +105,8 @@ const createSpan = (value: string, className: string): Element => ({
 })
 
 /**
- * Turn the code element of a code block into a highlighted pre element.
- */
+Turn the code element of a code block into a highlighted pre element.
+*/
 export default function highlight(
   highlighter: HighlighterCore,
   theme: string,
