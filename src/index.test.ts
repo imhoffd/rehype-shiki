@@ -48,9 +48,7 @@ const render = async (info: string, code: string): Promise<string> =>
 const getTag = (html: string, name: string): string =>
   new RegExp(`<${name}[^>]*>`).exec(html)?.[0] ?? ''
 
-/**
-The opening tag and the text of each line.
-*/
+/** The opening tag and the text of each line. */
 const getLines = (html: string): { tag: string; text: string }[] =>
   html
     .split(/(?=<span class="line)/)

@@ -1,33 +1,21 @@
 import json5 from 'json5'
 
 /**
-The options that can follow the language of a code fence. Each one becomes a
-data attribute, such as `data-line-numbers`.
-*/
+ * The options that can follow the language of a code fence. Each one becomes a
+ * data attribute, such as `data-line-numbers`.
+ */
 export interface Meta {
-  /**
-  The name of the file that the code is in.
-  */
+  /** The name of the file that the code is in. */
   file?: string
-  /**
-  Whether to number the lines.
-  */
+  /** Whether to number the lines. */
   lineNumbers?: boolean
-  /**
-  The number of the first line.
-  */
+  /** The number of the first line. */
   lineNumbersOffset?: number
-  /**
-  Whether the file has more content before the code.
-  */
+  /** Whether the file has more content before the code. */
   contentBefore?: boolean
-  /**
-  Whether the file has more content after the code.
-  */
+  /** Whether the file has more content after the code. */
   contentAfter?: boolean
-  /**
-  The SHA-1 hash of the code, without diff symbols.
-  */
+  /** The SHA-1 hash of the code, without diff symbols. */
   contentHash?: string
 }
 
