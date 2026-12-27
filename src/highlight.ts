@@ -77,6 +77,7 @@ const checkLanguage = (highlighter: HighlighterCore, lang: string): void => {
 
   if (!langs.includes(lang) && !isSpecialLang(lang)) {
     throw new Error(
+      // eslint-disable-next-line unicorn/require-array-sort-compare -- these are all strings
       `Unknown code block language '${lang}'. The highlighter has: ${langs.toSorted().join(', ')}.`,
     )
   }
