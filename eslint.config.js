@@ -1,7 +1,8 @@
-import imhoff from '@imhoff/eslint-config/recommended.js'
+import recommended from '@imhoff/eslint-config/recommended'
+import { defineConfig } from 'eslint/config'
 
-const config = [
-  ...imhoff,
+export default defineConfig([
+  recommended,
   {
     languageOptions: {
       parserOptions: {
@@ -14,16 +15,15 @@ const config = [
         'error',
         { allowNumber: true },
       ],
-      // This package doesn't use Tailwind, and these rules need it installed
-      'tailwindcss/classnames-order': 'off',
-      'tailwindcss/enforces-negative-arbitrary-values': 'off',
-      'tailwindcss/enforces-shorthand': 'off',
-      'tailwindcss/migration-from-tailwind-2': 'off',
-      'tailwindcss/no-contradicting-classname': 'off',
-      'tailwindcss/no-custom-classname': 'off',
-      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
+      // Shiki passes the context of a transformer as `this`
+      'unicorn/no-this-outside-of-class': 'off',
     },
   },
-]
-
-export default config
+  {
+    files: ['src/index.ts'],
+    rules: {
+      // This is the entry point, so its directory isn't named after the export
+      'canonical/filename-match-exported': 'off',
+    },
+  },
+])
