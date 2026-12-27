@@ -27,6 +27,13 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm test
       - run: pnpm run build
+      # Vitest doesn't run on the oldest Node.js version in `engines`, so check
+      # the built package there without it
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Smoke test the built package on Node.js 20
+        run: node --version && node test/smoke.js
   publish:
     runs-on: ubuntu-latest
     needs: build
