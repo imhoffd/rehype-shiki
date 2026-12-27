@@ -44,7 +44,7 @@
     "vfile": "^6.0.3"
   },
   "devDependencies": {
-    "@imhoff/eslint-config": "^5.0.0",
+    "@imhoff/eslint-config": "^5.0.1",
     "@imhoff/prettier-config": "^2.2.1",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
