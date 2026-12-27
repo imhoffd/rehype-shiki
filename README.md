@@ -146,7 +146,7 @@ As an example, lets say we start with the following markdown:
 ````markdown
 Set the `hello` variable.
 
-```js { contentHash: 'b77a9f8b366ece64e434eb71c9e7f1f74e5a2fc2' }
+```js { contentHash: 'a4eba64ee868c1bf2f7f3627ab7f92c610ebc342' }
 const hello = 'World'
 ```
 ````
@@ -156,20 +156,21 @@ Then, someone changes the code block, renaming `hello` to `goodbye`:
 ````markdown
 Set the `hello` variable.
 
-```js { contentHash: 'b77a9f8b366ece64e434eb71c9e7f1f74e5a2fc2' }
+```js { contentHash: 'a4eba64ee868c1bf2f7f3627ab7f92c610ebc342' }
 const goodbye = 'World'
 ```
 ````
 
-The build will fail with a "Content hash mismatch" error, reminding the
-developer to update any references to the code block.
+The build will fail with an error that starts with "The content of a code block
+changed: its hash is '...'", reminding the developer to update any references to
+the code block.
 
 After the references and content hash are changed, the build succeeds again:
 
 ````markdown
 Set the `goodbye` variable.
 
-```js { contentHash: '0d69be72d350332263863e7352a99b363a806dd9' }
+```js { contentHash: '7b3c99390c68ab96eb9a2e293f2d5b84060b0acd' }
 const goodbye = 'World'
 ```
 ````
